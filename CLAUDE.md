@@ -1,61 +1,65 @@
-# CLAUDE.MD -- Academic Project Development with Claude Code
+# CLAUDE.MD -- Swedish Housing Archives
 
-<!-- HOW TO USE: Replace [BRACKETED PLACEHOLDERS] with your project info.
-     Customize Beamer environments and CSS classes for your theme.
-     Keep this file under ~150 lines — Claude loads it every session.
-     See the guide at docs/workflow-guide.html for full documentation. -->
-
-**Project:** [YOUR PROJECT NAME]
-**Institution:** [YOUR INSTITUTION]
+**Project:** Swedish Housing Archives — Dropbox Million Program
 **Branch:** main
 
 ---
 
 ## Core Principles
 
-- **Plan first** -- enter plan mode before non-trivial tasks; save plans to `quality_reports/plans/`
-- **Verify after** -- compile/render and confirm output at the end of every task
-- **Single source of truth** -- Beamer `.tex` is authoritative; Quarto `.qmd` derives from it
-- **Quality gates** -- nothing ships below 80/100
-- **[LEARN] tags** -- when corrected, save `[LEARN:category] wrong → right` to MEMORY.md
+- **Plan first** — enter plan mode before non-trivial tasks; save plans to `quality_reports/plans/`
+- **Verify after** — confirm output at the end of every task
+- **Accuracy over completeness** — summaries must be trustworthy; gaps are better than guesses
+- **Evidence only** — every claim in a summary must be directly present in the source document
+- **Use Swedish when uncertain** — never force a translation; flag with `[TR?]` instead
+- **[LEARN] tags** — when corrected, save `[LEARN:category] wrong → right` to MEMORY.md
 
 ---
 
 ## Folder Structure
 
 ```
-[YOUR-PROJECT]/
-├── CLAUDE.MD                    # This file
-├── .claude/                     # Rules, skills, agents, hooks
-├── Bibliography_base.bib        # Centralized bibliography
-├── Figures/                     # Figures and images
-├── Preambles/header.tex         # LaTeX headers
-├── Slides/                      # Beamer .tex files
-├── Quarto/                      # RevealJS .qmd files + theme
-├── docs/                        # GitHub Pages (auto-generated)
-├── scripts/                     # Utility scripts + R code
-├── quality_reports/             # Plans, session logs, merge reports
-├── explorations/                # Research sandbox (see rules)
+extract-archive-info/
+├── CLAUDE.md                    # This file
+├── .claude/                     # Rules, agents, skills, hooks
+├── summaries/                   # Per-document structured English summaries (finding aids)
+│   ├── municipal/
+│   ├── parliamentary/
+│   └── statistical/
+├── synthesis/                   # Four running thematic synthesis documents
+│   ├── policy-legislation.md
+│   ├── demographics.md
+│   ├── construction.md
+│   └── cross-references.md
+├── index/
+│   └── document-registry.md    # Master index of all processed documents
+├── quality_reports/             # Plans, session logs, archive review reports
+├── explorations/                # Research sandbox
 ├── templates/                   # Session log, quality report templates
-└── master_supporting_docs/      # Papers and existing slides
+└── master_supporting_docs/      # Supporting papers
+
+Documents live at:
+`/Users/mariekaul/Dropbox (Personal)/Academia Corner (active)/research projects (formal)/dropbox-million-program/read/in-swedish/documents from johan at boverket/docs_from_archive_3103/`
+
+Organized in 5 parts (part1–part5). **Documents within a part are of similar type; documents across parts may differ significantly.** Ignore `all_merged.pdf`. See `.claude/rules/archival-knowledge-base.md` for part inventory and document type notes.
 ```
 
 ---
 
-## Commands
+## Document Processing Pipeline
 
-```bash
-# LaTeX (3-pass, XeLaTeX only)
-cd Slides && TEXINPUTS=../Preambles:$TEXINPUTS xelatex -interaction=nonstopmode file.tex
-BIBINPUTS=..:$BIBINPUTS bibtex file
-TEXINPUTS=../Preambles:$TEXINPUTS xelatex -interaction=nonstopmode file.tex
-TEXINPUTS=../Preambles:$TEXINPUTS xelatex -interaction=nonstopmode file.tex
-
-# Deploy Quarto to GitHub Pages
-./scripts/sync_to_docs.sh LectureN
-
-# Quality score
-python scripts/quality_score.py Quarto/file.qmd
+```
+Document path provided
+    ↓ document-ingester agent
+summaries/{type}/{id}.md
+    ↓ archive-reviewer agent
+quality_reports/{id}_archive_review.md  (score >= 80 to proceed)
+    ↓ thematic-synthesizer agent (per applicable theme)
+synthesis/{theme}.md
+    ↓ cross-reference-tracker agent
+synthesis/cross-references.md
+    ↓ update index/document-registry.md
+    ↓ commit when user signals
 ```
 
 ---
@@ -64,73 +68,48 @@ python scripts/quality_score.py Quarto/file.qmd
 
 | Score | Gate | Meaning |
 |-------|------|---------|
-| 80 | Commit | Good enough to save |
-| 90 | PR | Ready for deployment |
-| 95 | Excellence | Aspirational |
+| 80 | Commit summary | All required fields, evidence anchored, flags documented |
+| 90 | High confidence | No flags, full coverage |
+| 60 | Exploration | Partial, flagged for follow-up |
+
+Synthesis documents are living — no hard quality gate.
 
 ---
 
-## Skills Quick Reference
+## Archival Schema Quick Reference
 
-| Command | What It Does |
-|---------|-------------|
-| `/compile-latex [file]` | 3-pass XeLaTeX + bibtex |
-| `/deploy [LectureN]` | Render Quarto + sync to docs/ |
-| `/extract-tikz [LectureN]` | TikZ → PDF → SVG |
-| `/proofread [file]` | Grammar/typo/overflow review |
-| `/visual-audit [file]` | Slide layout audit |
-| `/pedagogy-review [file]` | Narrative, notation, pacing review |
-| `/review-r [file]` | R code quality review |
-| `/qa-quarto [LectureN]` | Adversarial Quarto vs Beamer QA |
-| `/slide-excellence [file]` | Combined multi-agent review |
-| `/translate-to-quarto [file]` | Beamer → Quarto translation |
-| `/validate-bib` | Cross-reference citations |
-| `/devils-advocate` | Challenge slide design |
-| `/create-lecture` | Full lecture creation |
-| `/commit [msg]` | Stage, commit, PR, merge |
-| `/lit-review [topic]` | Literature search + synthesis |
-| `/research-ideation [topic]` | Research questions + strategies |
-| `/interview-me [topic]` | Interactive research interview |
-| `/review-paper [file]` | Manuscript review |
-| `/data-analysis [dataset]` | End-to-end R analysis |
-| `/learn [skill-name]` | Extract discovery into persistent skill |
-| `/context-status` | Show session health + context usage |
-| `/deep-audit` | Repository-wide consistency audit |
+| Field | Values |
+|-------|--------|
+| `source_type` | `municipal` \| `parliamentary` \| `statistical` \| `administrative` |
+| `ocr_quality` | `clean` \| `mixed` \| `poor` |
+| `confidence` | `high` \| `medium` \| `low` |
+| `themes` | `policy-legislation`, `demographics`, `construction`, `cross-references` |
+
+**Flag markers:**
+- `[TR?]` — translation uncertain, Swedish term retained
+- `[OCR?]` — OCR reading uncertain
+- `[GAP]` — content missing or illegible
 
 ---
 
-<!-- CUSTOMIZE: Replace the example entries below with your own
-     Beamer environments and Quarto CSS classes. These are examples
-     from the original project — delete them and add yours. -->
+## Key Rules
 
-## Beamer Custom Environments
-
-| Environment       | Effect        | Use Case       |
-|-------------------|---------------|----------------|
-| `[your-env]`      | [Description] | [When to use]  |
-
-<!-- Example entries (delete and replace with yours):
-| `keybox` | Gold background box | Key points |
-| `highlightbox` | Gold left-accent box | Highlights |
-| `definitionbox[Title]` | Blue-bordered titled box | Formal definitions |
--->
-
-## Quarto CSS Classes
-
-| Class              | Effect        | Use Case       |
-|--------------------|---------------|----------------|
-| `[.your-class]`    | [Description] | [When to use]  |
-
-<!-- Example entries (delete and replace with yours):
-| `.smaller` | 85% font | Dense content slides |
-| `.positive` | Green bold | Good annotations |
--->
+| Rule | Scope | Purpose |
+|------|-------|---------|
+| `archival-document-schema.md` | `summaries/**` | Canonical summary schema |
+| `swedish-translation-protocol.md` | `summaries/**`, `synthesis/**` | Translation guidelines + term glossary |
+| `archival-orchestrator.md` | `summaries/**`, `synthesis/**` | Pipeline loop + scoring rubric |
+| `archival-knowledge-base.md` | `summaries/**`, `synthesis/**` | Term glossary, institutions, legislation |
 
 ---
 
 ## Current Project State
 
-| Lecture | Beamer | Quarto | Key Content |
-|---------|--------|--------|-------------|
-| 1: [Topic] | `Lecture01_Topic.tex` | `Lecture1_Topic.qmd` | [Brief description] |
-| 2: [Topic] | `Lecture02_Topic.tex` | -- | [Brief description] |
+See `index/document-registry.md` for the master list of processed documents.
+
+| Synthesis | File | Status |
+|-----------|------|--------|
+| Policy & Legislation | `synthesis/policy-legislation.md` | Empty — awaiting documents |
+| Demographics | `synthesis/demographics.md` | Empty — awaiting documents |
+| Construction | `synthesis/construction.md` | Empty — awaiting documents |
+| Cross-References | `synthesis/cross-references.md` | Empty — awaiting documents |
