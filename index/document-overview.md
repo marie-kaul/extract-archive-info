@@ -1,6 +1,6 @@
 # Document Overview
-**Last updated:** 2026-04-01
-**Total documents processed:** 16
+**Last updated:** 2026-04-02
+**Total documents processed:** 21
 
 A human-readable index of all processed documents. One row per document, grouped by archive part. For full finding aids see `summaries/`; for quality scores see `index/document-registry.md`.
 
@@ -45,9 +45,23 @@ A human-readable index of all processed documents. One row per document, grouped
 
 ---
 
-## Parts 4, 5 — Not yet processed
+## Part 4 — Slä series (Skrivelser till länsbostadsnämnderna, Bostadsstyrelsen, 1950–1975)
 
-| Part | Count | Naming pattern | Status |
-|------|-------|----------------|--------|
-| part4 | 17 | `sla_YYYY_N`, `sla_N` | Not yet identified or processed |
-| part5 | 6 | `b6, b8, d6, e4*...` | Not yet identified or processed |
+17 documents grouped into 3 combined summaries. Numbered administrative circulars from the National Housing Board to county housing boards (*länsbostadsnämnderna*), distributing annual housing construction quotas and loan frameworks.
+
+| Summary file | Documents covered | Date range | One-liner |
+|---|---|---|---|
+| sla-early-circulars-1950-1965 | Slä nr 54, 64, 300, 348, 357 | 1950–1965 | Five selected early circulars: lending guidelines for egnahemslån, county quota tables for 1952, implementation of municipal housing program regulations (1963), distribution of 5,000-unit industrial-localization reserve across 17 counties (1965), and a construction-start deadline extension (1965). |
+| sla-loan-frameworks-1970-1971 | Slä nr 7/70, 13/70, 14/70, 6/71 | 1970–1971 | Four circulars establishing the annual floor-area loan framework (*ram*) for new construction for 1971, including full county-level allocation tables, project reserve procedures, and sub-allocation rules for municipal groupings (*kommunblock*). |
+| sla-municipal-housing-allocation-1971-1975 | Slä nr 20/71, 11/72, 21/72, 10/73, 19/73, 17/74, 21/74, 14/75 | 1971–1975 | Eight circulars distributing guaranteed floor-area frames and financial ceilings for new construction loan decisions across all counties and metropolitan areas; covers the shift from 5-year expansive-municipality plans to 3-year all-municipality plans (1973), introduction of combined housing-and-facilities frames, and daycare construction priority. |
+
+---
+
+## Part 5 — Archive finding aids (Planerings-/Boendebyrån, Bostadsstyrelsen, created 2016)
+
+6 documents grouped into 2 combined summaries. Archive finding aids (*arkivförteckningar*) printed 2016-10-18 describing physical record series held at the National Housing Board's Planning/Housing Bureau. **These are finding aids, not the underlying documents.**
+
+| Summary file | Documents covered | Date range | One-liner |
+|---|---|---|---|
+| planbyran-finding-aids-b6-b8-d6-f4 | b6, b8, d6, f4 | 1938–1988 | Four finding aids covering: B 6 (9 boxes of KBP outgoing correspondence by 5-year program round, 1964–1987), B 8 (press releases 1971–1982), D 6 (correspondence register 1943–1986), and F 4 (23 volumes of housing needs surveys and older municipal housing supply programs from 1938 onward, including national forecasts, municipal correspondence, and census-based calculation tables). |
+| planbyran-finding-aids-e4-municipal-housing-programs | e4a, e4b | 1963–1992 | Two finding aids for series E 4: E 4a (discontinued, merged into F 4) and E 4b (413 archive volumes of Municipal Housing Supply Programs / KBP, organized by five-year program cycle and county, 1964–1992 — the main KBP record series). |
