@@ -43,7 +43,15 @@
       "Bash(for *)",
       "Bash(gs *)",
       "Bash(pdftk *)",
-      "Bash(mkdir *)"
+      "Bash(mkdir *)",
+      "Bash(touch *)",                                                                                                                                           
+      "Bash(echo *)",                                                                                                                                            
+      "Bash(cat *)",                                                                                                                                             
+      "Bash(cp *)",                                                                                                                                              
+      "Bash(mv *)",                                                                                                                                              
+      "Bash(find *)",                                                                                                                                            
+      "Bash(basename *)",                                                                                                                                        
+      "Bash(DOCS=*)"   
     ]
   },
   "hooks": {
